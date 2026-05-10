@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan</title>
+  <meta name="description" content="Undangan Pernikahan Digital" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       AUDIO BGM
+       ═══════════════════════════════════════ -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- ═══════════════════════════════════════
+       TOMBOL MUSIK (Fixed)
+       ═══════════════════════════════════════ -->
+  <button id="btnMusic" aria-label="Toggle Music">
+    <i id="musicIcon" class="fa-solid fa-music"></i>
+  </button>
+
+  <!-- ═══════════════════════════════════════
+       1. COVER PEMBUKA
+       ═══════════════════════════════════════ -->
+  <section id="cover">
+    <span class="cover__label" id="coverLabel">Kepada Yth.</span>
+    <h2 class="cover__guest" id="guestName">Tamu Spesial</h2>
+
+    <div class="cover__names">
+      <span id="coverGroomNick">Ahmad</span>
+      <span class="cover__ampersand">&amp;</span>
+      <span id="coverBrideNick">Siti</span>
+    </div>
+
+    <button id="btnOpen">
+      <span id="btnOpenText">Buka Undangan</span>
+    </button>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       MAIN CONTENT (hidden sampai cover dibuka)
+       ═══════════════════════════════════════ -->
+  <main id="mainContent" class="hidden">
+
+    <!-- ─── 2. OPENING & QUOTES ─── -->
+    <section class="section-opening section-padding" id="sectionOpening">
+      <div class="opening__hero anim">
+        <img id="heroImage" src="" alt="Hero Banner" />
+      </div>
+      <div class="section-center">
+        <p class="opening__greeting anim" id="greeting"></p>
+        <hr class="divider anim" />
+        <p class="opening__quote anim" id="quoteText"></p>
+        <p class="opening__quote-source anim" id="quoteSource"></p>
+        <hr class="divider-sm anim" />
+        <p class="opening__intro anim" id="introText"></p>
+      </div>
+    </section>
+
+    <!-- ─── 3. PROFIL MEMPELAI ─── -->
+    <section class="section-couple section-padding" id="sectionCouple">
+      <div class="section-center">
+        <span class="section-tag anim">The Couple</span>
+        <h2 class="section-title anim" style="color:#fff">Mempelai</h2>
+        <hr class="divider anim" />
+      </div>
+      <div class="couple__grid">
+        <!-- Mempelai Pria -->
+        <div class="couple__card anim">
+          <div class="couple__photo-wrap">
+            <img id="groomPhoto" src="" alt="Mempelai Pria" />
+          </div>
+          <h3 class="couple__name" id="groomName"></h3>
+          <p class="couple__order" id="groomOrder"></p>
+          <p class="couple__parent" id="groomFather"></p>
+          <p class="couple__parent" id="groomMother"></p>
+          <a id="groomIg" href="#" target="_blank" rel="noopener" class="couple__ig">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+        </div>
+
+        <!-- Separator -->
+        <div class="couple__separator anim" id="coupleSeparator">&amp;</div>
+
+        <!-- Mempelai Wanita -->
+        <div class="couple__card anim">
+          <div class="couple__photo-wrap">
+            <img id="bridePhoto" src="" alt="Mempelai Wanita" />
+          </div>
+          <h3 class="couple__name" id="brideName"></h3>
+          <p class="couple__order" id="brideOrder"></p>
+          <p class="couple__parent" id="brideFather"></p>
+          <p class="couple__parent" id="brideMother"></p>
+          <a id="brideIg" href="#" target="_blank" rel="noopener" class="couple__ig">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 4. WAKTU & LOKASI ─── -->
+    <section class="section-events section-padding" id="sectionEvents">
+      <div class="section-center">
+        <span class="section-tag anim">Save The Date</span>
+        <h2 class="section-title anim">Waktu &amp; Lokasi</h2>
+        <hr class="divider anim" />
+      </div>
+      <div class="events__grid">
+        <!-- Akad -->
+        <div class="event-card anim">
+          <div class="event-card__icon"><i class="fa-solid fa-mosque"></i></div>
+          <h3 class="event-card__title" id="akadTitle">Akad Nikah</h3>
+          <div class="event-card__detail"><i class="fa-regular fa-calendar"></i><span id="akadDate"></span></div>
+          <div class="event-card__detail"><i class="fa-regular fa-clock"></i><span id="akadTime"></span></div>
+          <div class="event-card__detail"><i class="fa-solid fa-location-dot"></i><span id="akadVenue"></span></div>
+          <p class="event-card__detail" style="font-size:.8rem"><span id="akadAddress"></span></p>
+          <a id="akadMapBtn" href="#" target="_blank" rel="noopener" class="event-card__map">
+            <i class="fa-solid fa-map-location-dot"></i> Buka Maps
+          </a>
+        </div>
+        <!-- Resepsi -->
+        <div class="event-card anim">
+          <div class="event-card__icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+          <h3 class="event-card__title" id="resepsiTitle">Resepsi</h3>
+          <div class="event-card__detail"><i class="fa-regular fa-calendar"></i><span id="resepsiDate"></span></div>
+          <div class="event-card__detail"><i class="fa-regular fa-clock"></i><span id="resepsiTime"></span></div>
+          <div class="event-card__detail"><i class="fa-solid fa-location-dot"></i><span id="resepsiVenue"></span></div>
+          <p class="event-card__detail" style="font-size:.8rem"><span id="resepsiAddress"></span></p>
+          <a id="resepsiMapBtn" href="#" target="_blank" rel="noopener" class="event-card__map">
+            <i class="fa-solid fa-map-location-dot"></i> Buka Maps
+          </a>
+        </div>
+      </div>
+      <!-- Countdown -->
+      <div class="countdown anim" style="margin-top:48px">
+        <div class="cd-box"><span class="cd-box__num" id="cdD">00</span><span class="cd-box__label">Hari</span></div>
+        <div class="cd-box"><span class="cd-box__num" id="cdH">00</span><span class="cd-box__label">Jam</span></div>
+        <div class="cd-box"><span class="cd-box__num" id="cdM">00</span><span class="cd-box__label">Menit</span></div>
+        <div class="cd-box"><span class="cd-box__num" id="cdS">00</span><span class="cd-box__label">Detik</span></div>
+      </div>
+    </section>
+
+    <!-- ─── 5. KISAH CINTA ─── -->
+    <section class="section-story section-padding" id="sectionStory">
+      <div class="section-center">
+        <span class="section-tag anim">Our Journey</span>
+        <h2 class="section-title anim" style="color:#fff">Kisah Cinta Kami</h2>
+        <hr class="divider anim" />
+      </div>
+      <div class="story-timeline" id="storyTimeline">
+        <!-- Diisi oleh JS dari config -->
+      </div>
+    </section>
+
+    <!-- ─── 6. GALERI ─── -->
+    <section class="section-gallery section-padding" id="sectionGallery">
+      <div class="section-center">
+        <span class="section-tag anim">Gallery</span>
+        <h2 class="section-title anim" id="galleryTitle">Momen Berharga</h2>
+        <p class="section-subtitle anim" id="gallerySubtitle"></p>
+      </div>
+      <div id="carouselWrapper">
+        <!-- Diisi oleh JS dari config -->
+      </div>
+    </section>
+
+    <!-- ─── 7. BUKU TAMU & RSVP ─── -->
+    <section class="section-guestbook section-padding" id="sectionGuestBook">
+      <div class="section-center">
+        <span class="section-tag anim">Guest Book</span>
+        <h2 class="section-title anim" style="color:#fff" id="guestBookTitle">Buku Tamu</h2>
+        <p class="section-subtitle anim" style="color:rgba(240,235,227,.6)" id="guestBookSubtitle"></p>
+      </div>
+      <div class="guestbook__container anim">
+        <form id="wishForm" class="guestbook__form" autocomplete="off">
+          <input type="text" id="wishName" placeholder="Nama Anda" required />
+          <textarea id="wishMessage" placeholder="Tulis ucapan & doa Anda..." required></textarea>
+          <button type="submit" id="wishSubmitBtn" class="guestbook__submit">
+            <i class="fa-regular fa-comment-dots"></i> Kirim Ucapan
+          </button>
+        </form>
+        <div id="wishLoading" class="wish-loading">
+          <i class="fa-solid fa-spinner fa-spin"></i> Memuat ucapan...
+        </div>
+        <div id="wishList"></div>
+      </div>
+    </section>
+
+    <!-- ─── 8. FOOTER ─── -->
+    <footer class="section-footer">
+      <div class="section-center">
+        <p class="footer__thankyou anim" id="thankYouText"></p>
+        <p class="footer__closing anim" id="closingText"></p>
+        <p class="footer__salam anim" id="footerSalam"></p>
+        <hr class="divider anim" />
+        <h2 class="footer__couple-name anim" id="footerCoupleName"></h2>
+        <p class="footer__credit">
+          Created with <i class="fa-solid fa-heart" style="color:#c9a84c"></i> by
+          <a href="https://anno-tech24.vercel.app/" target="_blank" rel="noopener" style="color:#1b4332">AnnoTech</a>
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
